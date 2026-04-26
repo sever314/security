@@ -1,0 +1,36 @@
+{
+  "security_config": {
+    "version": "1.0.0",
+    "content_security_policy": {
+      "default-src": "'self'",
+      "script-src": "'self' 'unsafe-inline'",
+      "connect-src": "http://localhost:5005 http://localhost:5006 http://localhost:5007",
+      "style-src": "'self' 'unsafe-inline'",
+      "img-src": "'self' data:",
+      "font-src": "'self'"
+    },
+    "cors_policy": {
+      "allowed_origins": ["http://localhost:*"],
+      "allowed_methods": ["GET", "POST", "OPTIONS"],
+      "allowed_headers": ["Content-Type", "Authorization"],
+      "max_age": 86400
+    },
+    "rate_limiting": {
+      "max_requests_per_second": 10,
+      "burst_limit": 20,
+      "enforcement": "pipeline_server"
+    },
+    "authentication": {
+      "required_for": ["agent_commands", "state_modification"],
+      "token_type": "Bearer",
+      "token_expiry_seconds": 3600,
+      "refresh_enabled": true
+    },
+    "security_boundaries": {
+      "html_sandbox": true,
+      "no_direct_hardware_access": true,
+      "pipeline_server_boundary": true,
+      "localhost_only": true
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# Phi-Based Moving Target Security
+# Zero external dependencies — pure Python stdlib only
+# Requires Python 3.8+
